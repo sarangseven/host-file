@@ -12,11 +12,9 @@ document.onclick=()=>{menu.hidden=true;plus.setAttribute('aria-expanded',false)}
 const at=tz=>new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).toLowerCase();
 const tick=()=>{$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru — available to connect across US and UK time zones"};
 tick();let ck=setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{clearInterval(ck);if(!document.hidden){tick();ck=setInterval(tick,5000)}});
-// Skills strip: scrolls on its own, and the skill crossing the centre line lights up. Edit the list here.
+// Skills strip: scrolls on its own. Edit the list here.
 const skills=['Procurement','Vendor management','Project coordination','Cost control','Client onboarding','Sales operations','Salesforce CRM','Consultative selling'];
 $('#belt').innerHTML=Array(4).fill(skills.map(s=>`<span>${s}</span>`).join('')).join('');
-const centre=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'0px -50% 0px -50%'});
-$$('#belt span').forEach(s=>centre.observe(s));
 // Playground accordions
 $$('.more').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o});
 const topBtn=$('#top'),toggleTop=()=>topBtn.classList.toggle('show',scrollY>400);addEventListener('scroll',toggleTop,{passive:true});toggleTop();

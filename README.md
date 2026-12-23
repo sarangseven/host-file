@@ -12,7 +12,7 @@ A fast, static, single-page portfolio for a sales professional moving into Produ
 - **Availability line** with the live Bengaluru time.
 - **Particle loading screen** — fine dust writes "Sells it." then "Runs it.", then disperses as the headline lifts into place. Any tap, key or scroll skips ahead. No library; skipped for reduced motion and paused off-screen. Timings sit in the `T` object in `script.js`.
 - **Proof cards** — current role and experience.
-- **Skills strip** — scrolls on its own and highlights the skill crossing the centre. Edit the `skills` list in `script.js`.
+- **Skills strip** — scrolls on its own. Edit the `skills` list in `script.js`.
 - **Signature crowd footer** — a walking crowd of 34 original caricature cut-outs crosses in two rows while the owner's photo stands perfectly still, in full colour. A faded burgundy "SARANG" watermark sits behind, and the animation pauses when off-screen.
 
 ## Tech stack
