@@ -8,14 +8,15 @@ $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'
 const plus=$('#plus'),menu=$('#menu');
 plus.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;plus.setAttribute('aria-expanded',!menu.hidden)};
 document.onclick=()=>{menu.hidden=true;plus.setAttribute('aria-expanded',false)};
-// Live IST clock
-const tick=()=>{const t=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour12:true}).toLowerCase();$('#clock').textContent=t+' IST';$('#status').textContent="It's "+t.replace(/:\d\d /,' ')+" in Bengaluru — available to connect across US and UK time zones"};
-tick();let ck=setInterval(tick,1000);document.addEventListener('visibilitychange',()=>{clearInterval(ck);if(!document.hidden){tick();ck=setInterval(tick,1000)}});
-// Spinning starburst
-$('#burst').innerHTML=Array.from({length:12},(_,i)=>{const a=i*Math.PI/6+(i%3)*.04,r=[88,80,92,76][i%4];return `<line x1="0" y1="0" x2="${(Math.cos(a)*r).toFixed(1)}" y2="${(Math.sin(a)*r).toFixed(1)}"/>`}).join('');
-// Auto-scrolling skills ticker (content is duplicated for a seamless loop)
-const skills=['Consultative Selling','Customer Experience','Pipeline Management','Revenue Generation','International Sales','Business Development'];
-const row=skills.map(s=>`<span>${s}</span>`).join('');$('#track').innerHTML=row+row+row+row;
+// Live clocks: hero card (Bengaluru, London, New York) and the contact status line
+const at=tz=>new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).toLowerCase();
+const tick=()=>{$$('[data-tz]').forEach(d=>d.textContent=at(d.dataset.tz));$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru — available to connect across US and UK time zones"};
+tick();let ck=setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{clearInterval(ck);if(!document.hidden){tick();ck=setInterval(tick,5000)}});
+// Skills strip: scrolls on its own, and the skill crossing the centre line lights up. Edit the list here.
+const skills=['Procurement','Vendor management','Project coordination','Cost control','Client onboarding','Sales operations','Salesforce CRM','Consultative selling'];
+$('#belt').innerHTML=Array(4).fill(skills.map(s=>`<span>${s}</span>`).join('')).join('');
+const centre=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'0px -50% 0px -50%'});
+$$('#belt span').forEach(s=>centre.observe(s));
 // Playground accordions
 $$('.more').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o});
 const topBtn=$('#top'),toggleTop=()=>topBtn.classList.toggle('show',scrollY>400);addEventListener('scroll',toggleTop,{passive:true});toggleTop();
@@ -26,11 +27,11 @@ const root=document.documentElement,meta=$('meta[name=theme-color]');
 const sync=()=>meta.content=root.dataset.theme==='dark'?'#000000':'#ffffff';sync();
 new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
 const nav=$('.nav'),onScroll=()=>nav.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
-$$('.eyebrow,h2,.job,.caps>div,.card,.edu>div,.about>*,.ct>*,.foot').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min([...el.parentNode.children].indexOf(el),4))});
+$$('.eyebrow,section:not(.hero) h2,.job,.caps>div,.card,.edu>div,.about>*,.ct>*,.foot').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min([...el.parentNode.children].indexOf(el),4))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
 $$('.rv').forEach(el=>io.observe(el));
 const links=$$('.links a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['experience','playground','about'].forEach(id=>spy.observe($('#'+id)));
+['experience','capabilities','playground','about'].forEach(id=>spy.observe($('#'+id)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;plus.setAttribute('aria-expanded',false)}});
 
 // ===== crowd footer: an illustrated crowd keeps crossing in two rows while the main character stands perfectly still =====
@@ -75,4 +76,49 @@ const front=el('g',{class:'row'},svg);
 for(let i=0;i<Math.floor(total/2);i++)walker(1,front)}
 build();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(svg.clientWidth-lastW)>8)build()},200)});
 const sec=svg.closest('.crowd');new IntersectionObserver(es=>es.forEach(e=>sec.classList.toggle('off',!e.isIntersecting))).observe(sec);
+})();
+
+// ===== hero particles: dots gather into "Sells it.", then part of them stream across to write "Runs it." =====
+// Afterwards a few faint dots keep drifting and step aside for the pointer. Skipped for reduced motion, paused off-screen.
+(()=>{const cv=$('#dust'),hero=$('#home'),w1=$('.hero .w1'),w2=$('.hero .w2');if(!cv)return;
+const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),R=Math.random;
+const T={gather:950,spread:350,leave:1250,stream:850,wait:500,end:3100}; // milliseconds
+let W,H,D,dots=[],drift=[],inkA,inkB,t=0,last=0,raf=0,seen=true,playing=root.classList.contains('intro'),px=-999,py=-999;
+const clamp=x=>x<0?0:x>1?1:x,ease=x=>1-Math.pow(1-x,3),inOut=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;
+const size=()=>{const r=hero.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D};
+const sprite=c=>{const s=document.createElement('canvas');s.width=s.height=16;const x=s.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(8,8,7.5,0,7);x.fill();return s};
+const inks=()=>{const c=getComputedStyle(root);inkA=sprite(c.getPropertyValue('--dim').trim());inkB=sprite(c.getPropertyValue('--tx').trim())};
+// read the real letters, wherever the layout put them, and turn them into points
+const points=(span,step)=>{const o=hero.getBoundingClientRect(),cs=getComputedStyle(span),b=document.createElement('canvas');b.width=W;b.height=H;
+  const x=b.getContext('2d',{willReadFrequently:true});x.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const up=x.measureText('S').fontBoundingBoxAscent,n=span.firstChild,g=document.createRange();
+  for(let i=0;i<n.length;i++){g.setStart(n,i);g.setEnd(n,i+1);const r=g.getBoundingClientRect();x.fillText(n.data[i],r.left-o.left,r.top-o.top+up)}
+  const r=span.getBoundingClientRect(),X=Math.max(0,Math.floor(r.left-o.left-8)),Y=Math.max(0,Math.floor(r.top-o.top-8)),w=Math.ceil(r.width+24),h=Math.ceil(r.height+24),d=x.getImageData(X,Y,w,h).data,out=[];
+  for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step)if(d[((j|0)*w+(i|0))*4+3]>120)out.push([X+i,Y+j]);return out};
+const build=()=>{const fs=parseFloat(getComputedStyle(w1).fontSize),step=Math.max(2.3,fs/50),a=points(w1,step),b=points(w2,step),s=step*.8;
+  const from=()=>{const k=R()*6.283,m=.35+R()*.65;return [W/2+Math.cos(k)*W*.62*m,H*.42+Math.sin(k)*H*.6*m]};
+  dots=[...a.map(p=>({a:p,b:null})),...b.map(p=>({a:a[R()*a.length|0],b:p}))].map(p=>({...p,s:from(),r:s*(.8+R()*.4),d:R()*T.spread,e:p.b?(p.b[0]-b[0][0])/W*600+R()*220:0,c:(R()-.5)*fs*.9}))};
+const air=()=>{drift=Array.from({length:W<700?16:34},()=>({x:R()*W,y:R()*H,vx:(R()-.5)*9,vy:(R()-.5)*9,r:3+R()*R()*7,o:.14+R()*.24}))};
+const put=(i,x,y,r)=>ctx.drawImage(i,(x-r/2)*D,(y-r/2)*D,r*D,r*D);
+const done=()=>{playing=false;dots=[];root.classList.remove('intro')};
+const frame=now=>{raf=0;const dt=Math.min(now-(last||now),40);last=now;ctx.clearRect(0,0,cv.width,cv.height);
+  if(playing){t+=dt;
+    if(t>T.leave-150)w1.classList.add('lit');if(t>T.leave+T.stream+250)w2.classList.add('lit');
+    for(const p of dots){const g=ease(clamp((t-p.d)/T.gather));let x=p.s[0]+(p.a[0]-p.s[0])*g,y=p.s[1]+(p.a[1]-p.s[1])*g,o=Math.min(1,t/300);
+      if(p.b){const k=inOut(clamp((t-T.leave-p.e)/T.stream));x+=(p.b[0]-p.a[0])*k;y+=(p.b[1]-p.a[1])*k+Math.sin(k*Math.PI)*p.c;o*=1-clamp((t-T.leave-T.stream-650)/500)}
+      else o*=1-clamp((t-T.leave-150)/450);
+      if(o>0){ctx.globalAlpha=o;put(p.b?inkB:inkA,x,y,p.r)}}
+    if(t>T.end)done()}
+  const f=playing?clamp((t-1200)/1200):1,s=dt/1000;
+  for(const p of drift){p.x=(p.x+p.vx*s+W)%W;p.y=(p.y+p.vy*s+H)%H;const dx=p.x-px,dy=p.y-py,q=dx*dx+dy*dy;if(q<14400&&q>1){const m=(1-Math.sqrt(q)/120)*70*s/Math.sqrt(q);p.x+=dx*m;p.y+=dy*m}
+    ctx.globalAlpha=p.o*f;put(inkA,p.x,p.y,p.r)}
+  ctx.globalAlpha=1;go()};
+const go=()=>{if(!raf&&seen&&!document.hidden&&!still.matches)raf=requestAnimationFrame(frame)};
+const start=()=>{size();inks();air();if(still.matches||performance.now()>4500)done();if(playing)build();go()};
+const cs=getComputedStyle(w1);Promise.race([document.fonts?document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`):0,new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(start);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;go()}).observe(hero);
+document.addEventListener('visibilitychange',()=>{last=0;go()});
+still.addEventListener('change',()=>{if(still.matches){done();ctx.clearRect(0,0,cv.width,cv.height)}else{last=0;go()}});
+new MutationObserver(inks).observe(root,{attributes:true,attributeFilter:['data-theme']});
+let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth===vw)return;vw=innerWidth;if(playing)done();size();air()});
+hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top},{passive:true});hero.addEventListener('pointerleave',()=>{px=py=-999});
 })();
