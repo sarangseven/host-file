@@ -9,7 +9,7 @@ A fast, static, single-page portfolio for a sales professional moving into Produ
 - **Light and dark themes** — light by default, with a toggle (top-left) that remembers the visitor's choice.
 - **Apple-style design system** — glass cards, 8px spacing rhythm, SF Pro first (Inter fallback), Space Mono accents, 44px touch targets and 4.5:1 minimum contrast.
 - **Scroll reveals and section spy** — built on `IntersectionObserver`, with `prefers-reduced-motion` respected throughout.
-- **Availability line** with the live Bengaluru time.
+- **Live Bengaluru time** in the Contact section.
 - **Particle loading screen** — fine dust writes "Sells it." then "Runs it.", then disperses as the headline lifts into place. Any tap, key or scroll skips ahead. No library; skipped for reduced motion and paused off-screen. Timings sit in the `T` object in `script.js`.
 - **Proof cards** — current role and experience.
 - **Skills strip** — scrolls on its own. Edit the `skills` list in `script.js`.

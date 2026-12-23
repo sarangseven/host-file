@@ -10,7 +10,7 @@ plus.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;plus.setAttribute(
 document.onclick=()=>{menu.hidden=true;plus.setAttribute('aria-expanded',false)};
 // Live clock in the contact status line
 const at=tz=>new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).toLowerCase();
-const tick=()=>{$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru — available to connect across US and UK time zones"};
+const tick=()=>{$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru"};
 tick();let ck=setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{clearInterval(ck);if(!document.hidden){tick();ck=setInterval(tick,5000)}});
 // Skills strip: scrolls on its own. Edit the list here.
 const skills=['Procurement','Vendor management','Project coordination','Cost control','Client onboarding','Sales operations','Salesforce CRM','Consultative selling'];
