@@ -106,6 +106,7 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
 [data-theme=dark] .pf{background:color-mix(in srgb,var(--card) 78%,transparent)}
 .pf h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.015em;font-weight:600}.now h2{margin:6px 0;font-size:28px;line-height:1.15;letter-spacing:-.025em}
 .pf .k{font-size:15px;line-height:1.4;color:var(--mu)}.pf .ln{padding-top:14px;border-top:1px solid var(--bd)}
+.yrs{text-align:center}.yrs h2{max-width:none;text-wrap:balance}
 .pf .num{font-size:80px;line-height:.95;letter-spacing:-.06em;font-weight:700;margin-bottom:12px}
 .pf ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:16px;font-weight:500}.pf li{padding:11px 0;border-top:1px solid var(--bd)}.pf li:nth-last-child(-n+2){padding-bottom:0}
 /* loading screen: only the particles show until the words are written, then .up lifts the headline and brings the page in; the 6s rules are a safety net if the script never runs */
