@@ -8,9 +8,9 @@ $('#theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'
 const plus=$('#plus'),menu=$('#menu');
 plus.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;plus.setAttribute('aria-expanded',!menu.hidden)};
 document.onclick=()=>{menu.hidden=true;plus.setAttribute('aria-expanded',false)};
-// Live clocks: hero card (Bengaluru, London, New York) and the contact status line
+// Live clock in the contact status line
 const at=tz=>new Date().toLocaleTimeString('en-US',{timeZone:tz,hour:'numeric',minute:'2-digit'}).toLowerCase();
-const tick=()=>{$$('[data-tz]').forEach(d=>d.textContent=at(d.dataset.tz));$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru — available to connect across US and UK time zones"};
+const tick=()=>{$('#status').textContent="It's "+at('Asia/Kolkata')+" in Bengaluru — available to connect across US and UK time zones"};
 tick();let ck=setInterval(tick,5000);document.addEventListener('visibilitychange',()=>{clearInterval(ck);if(!document.hidden){tick();ck=setInterval(tick,5000)}});
 // Skills strip: scrolls on its own, and the skill crossing the centre line lights up. Edit the list here.
 const skills=['Procurement','Vendor management','Project coordination','Cost control','Client onboarding','Sales operations','Salesforce CRM','Consultative selling'];
@@ -78,11 +78,12 @@ build();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=
 const sec=svg.closest('.crowd');new IntersectionObserver(es=>es.forEach(e=>sec.classList.toggle('off',!e.isIntersecting))).observe(sec);
 })();
 
-// ===== hero particles: dots gather into "Sells it.", then part of them stream across to write "Runs it." =====
-// Afterwards a few faint dots keep drifting and step aside for the pointer. Skipped for reduced motion, paused off-screen.
+// ===== loading screen + hero particles: fine dust swirls into "Sells it.", streams across to write "Runs it.",
+// then disperses off the letters while the headline lifts into place and the page arrives =====
+// Afterwards fine dust keeps drifting and steps aside for the pointer. Any tap, key or scroll skips ahead. Skipped for reduced motion, paused off-screen.
 (()=>{const cv=$('#dust'),hero=$('#home'),w1=$('.hero .w1'),w2=$('.hero .w2');if(!cv)return;
 const ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)'),R=Math.random;
-const T={gather:950,spread:350,leave:1250,stream:850,wait:500,end:3100}; // milliseconds
+const T={gather:1050,spread:300,leave:1300,stream:750,burst:2500,up:2650,end:4300}; // milliseconds
 let W,H,D,dots=[],drift=[],inkA,inkB,t=0,last=0,raf=0,seen=true,playing=root.classList.contains('intro'),px=-999,py=-999;
 const clamp=x=>x<0?0:x>1?1:x,ease=x=>1-Math.pow(1-x,3),inOut=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;
 const size=()=>{const r=hero.getBoundingClientRect();W=r.width;H=r.height;D=Math.min(devicePixelRatio||1,2);cv.width=W*D;cv.height=H*D};
@@ -94,26 +95,31 @@ const points=(span,step)=>{const o=hero.getBoundingClientRect(),cs=getComputedSt
   for(let i=0;i<n.length;i++){g.setStart(n,i);g.setEnd(n,i+1);const r=g.getBoundingClientRect();x.fillText(n.data[i],r.left-o.left,r.top-o.top+up)}
   const r=span.getBoundingClientRect(),X=Math.max(0,Math.floor(r.left-o.left-8)),Y=Math.max(0,Math.floor(r.top-o.top-8)),w=Math.ceil(r.width+24),h=Math.ceil(r.height+24),d=x.getImageData(X,Y,w,h).data,out=[];
   for(let j=0;j<h;j+=step)for(let i=0;i<w;i+=step)if(d[((j|0)*w+(i|0))*4+3]>120)out.push([X+i,Y+j]);return out};
-const build=()=>{const fs=parseFloat(getComputedStyle(w1).fontSize),step=Math.max(2.3,fs/50),a=points(w1,step),b=points(w2,step),s=step*.8;
-  const from=()=>{const k=R()*6.283,m=.35+R()*.65;return [W/2+Math.cos(k)*W*.62*m,H*.42+Math.sin(k)*H*.6*m]};
-  dots=[...a.map(p=>({a:p,b:null})),...b.map(p=>({a:a[R()*a.length|0],b:p}))].map(p=>({...p,s:from(),r:s*(.8+R()*.4),d:R()*T.spread,e:p.b?(p.b[0]-b[0][0])/W*600+R()*220:0,c:(R()-.5)*fs*.9}))};
-const air=()=>{drift=Array.from({length:W<700?16:34},()=>({x:R()*W,y:R()*H,vx:(R()-.5)*9,vy:(R()-.5)*9,r:3+R()*R()*7,o:.14+R()*.24}))};
+const build=()=>{const fs=parseFloat(getComputedStyle(w1).fontSize),step=Math.max(1.8,fs/70),a=points(w1,step),b=points(w2,step),s=step*.85;
+  const from=()=>{const k=R()*6.283,m=.35+R()*.65;return [W/2+Math.cos(k)*W*.62*m,innerHeight/2+Math.sin(k)*innerHeight*.6*m]};
+  dots=[...a.map(p=>({a:p,b:null})),...b.map(p=>({a:a[R()*a.length|0],b:p}))].map(p=>({...p,s:from(),r:s*(.8+R()*.4),d:R()*T.spread,e:p.b?(p.b[0]-b[0][0])/W*600+R()*220:0,c:(R()-.5)*fs*.9,w:(p.b||p.a)[0]/W*350+R()*150,u:[(R()-.35)*fs*1.7,(R()-.65)*fs*1.7],q:R()*6.283}))};
+const air=()=>{drift=Array.from({length:W<700?70:170},()=>({x:R()*W,y:R()*H,vx:(R()-.5)*9,vy:(R()-.5)*9,r:1.3+R()*R()*3,o:.18+R()*.42}))};
 const put=(i,x,y,r)=>ctx.drawImage(i,(x-r/2)*D,(y-r/2)*D,r*D,r*D);
-const done=()=>{playing=false;dots=[];root.classList.remove('intro')};
+const done=()=>{playing=false;dots=[];root.classList.remove('intro','up')};
+// loading screen: hold the headline in the middle of the window until it lifts into place
+const hold=()=>{const h=$('.hero h1'),r=h.getBoundingClientRect(),o=hero.getBoundingClientRect();h.style.setProperty('--mid',(innerHeight/2-(r.top-o.top+r.height/2)).toFixed(1)+'px')};
+const skip=()=>{if(playing&&dots.length&&t<T.burst)t=T.burst};['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,skip,{passive:true}));
 const frame=now=>{raf=0;const dt=Math.min(now-(last||now),40);last=now;ctx.clearRect(0,0,cv.width,cv.height);
   if(playing){t+=dt;
-    if(t>T.leave-150)w1.classList.add('lit');if(t>T.leave+T.stream+250)w2.classList.add('lit');
-    for(const p of dots){const g=ease(clamp((t-p.d)/T.gather));let x=p.s[0]+(p.a[0]-p.s[0])*g,y=p.s[1]+(p.a[1]-p.s[1])*g,o=Math.min(1,t/300);
-      if(p.b){const k=inOut(clamp((t-T.leave-p.e)/T.stream));x+=(p.b[0]-p.a[0])*k;y+=(p.b[1]-p.a[1])*k+Math.sin(k*Math.PI)*p.c;o*=1-clamp((t-T.leave-T.stream-650)/500)}
-      else o*=1-clamp((t-T.leave-150)/450);
-      if(o>0){ctx.globalAlpha=o;put(p.b?inkB:inkA,x,y,p.r)}}
+    if(t>T.leave-100)w1.classList.add('lit');if(t>T.burst-200)w2.classList.add('lit');if(t>T.up)root.classList.add('up');
+    for(const p of dots){const v=1-ease(clamp((t-p.d)/T.gather)),n=v*1.2,cn=Math.cos(n)*v,sn=Math.sin(n)*v,dx=p.s[0]-p.a[0],dy=p.s[1]-p.a[1];
+      let x=p.a[0]+dx*cn-dy*sn,y=p.a[1]+dx*sn+dy*cn,o=Math.min(1,t/300),r=p.r;
+      if(p.b){const k=inOut(clamp((t-T.leave-p.e)/T.stream));x+=(p.b[0]-p.a[0])*k;y+=(p.b[1]-p.a[1])*k+Math.sin(k*Math.PI)*p.c}
+      const z=clamp((t-T.burst-p.w)/1250);
+      if(z>0){const k=ease(z);x+=p.u[0]*k+Math.sin(p.q+z*4)*14*z;y+=p.u[1]*k+Math.cos(p.q+z*4)*14*z;o*=1-z;r*=1-z*.4}
+      if(o>0){ctx.globalAlpha=o;put(p.b?inkB:inkA,x,y,r)}}
     if(t>T.end)done()}
   const f=playing?clamp((t-1200)/1200):1,s=dt/1000;
-  for(const p of drift){p.x=(p.x+p.vx*s+W)%W;p.y=(p.y+p.vy*s+H)%H;const dx=p.x-px,dy=p.y-py,q=dx*dx+dy*dy;if(q<14400&&q>1){const m=(1-Math.sqrt(q)/120)*70*s/Math.sqrt(q);p.x+=dx*m;p.y+=dy*m}
+  for(const p of drift){p.x=(p.x+(p.vx+Math.sin(p.y*.008+now*.0003)*9)*s+W)%W;p.y=(p.y+(p.vy+Math.cos(p.x*.007+now*.00025)*7)*s+H)%H;const dx=p.x-px,dy=p.y-py,q=dx*dx+dy*dy;if(q<14400&&q>1){const m=(1-Math.sqrt(q)/120)*70*s/Math.sqrt(q);p.x+=dx*m;p.y+=dy*m}
     ctx.globalAlpha=p.o*f;put(inkA,p.x,p.y,p.r)}
   ctx.globalAlpha=1;go()};
 const go=()=>{if(!raf&&seen&&!document.hidden&&!still.matches)raf=requestAnimationFrame(frame)};
-const start=()=>{size();inks();air();if(still.matches||performance.now()>4500)done();if(playing)build();go()};
+const start=()=>{size();inks();air();if(still.matches||performance.now()>3000||scrollY>200)done();if(playing){hold();build()}go()};
 const cs=getComputedStyle(w1);Promise.race([document.fonts?document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`):0,new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(start);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;go()}).observe(hero);
 document.addEventListener('visibilitychange',()=>{last=0;go()});
