@@ -109,7 +109,8 @@ section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 900px}
 .pf .num{font-size:80px;line-height:.95;letter-spacing:-.06em;font-weight:700;margin-bottom:12px}
 .pf ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;font-size:16px;font-weight:500}.pf li{padding:11px 0;border-top:1px solid var(--bd)}.pf li:nth-last-child(-n+2){padding-bottom:0}
 /* loading screen: only the particles show until the words are written, then .up lifts the headline and brings the page in; the 6s rules are a safety net if the script never runs */
-.intro .hero h1 span{opacity:0;transition:opacity .45s var(--e);animation:lit .4s 6s forwards}.intro .hero h1 span.lit{opacity:1}@keyframes lit{to{opacity:1}}
+.intro .hero h1 span{opacity:0;transition:opacity .45s var(--e);animation:lit .4s 6s forwards}.intro .hero h1 span.lit{opacity:1}@keyframes lit{to{opacity:1;clip-path:none}}
+.intro .hero h1 .w2{clip-path:inset(-10% 100% -10% -5%)}.intro .hero h1 .w2.lit{clip-path:inset(-10% -5%);transition:clip-path .5s linear}
 .intro .hero h1{transform:translateY(var(--mid,0))}.intro.up .hero h1{transform:none;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
 .intro:not(.up) :is(.nav,.intro-row,.pf,.skills){opacity:0;animation:lit .4s 6s forwards}
 .intro.up :is(.intro-row,.pf){animation:rise .9s var(--e) .2s both}.intro.up .now{animation-delay:.34s}.intro.up .yrs{animation-delay:.46s}.intro.up :is(.nav,.skills){animation:fade .8s var(--e) .2s both}
