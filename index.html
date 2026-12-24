@@ -6,7 +6,15 @@
 <title>Sarang S | Sells It, Runs It — Business Operations</title>
 <meta name="description" content="I sold across the US, Canada and India for 4+ years. Now I run business operations at Olsen Spaces in Bengaluru.">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}
-if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('intro')</script>
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  // a reload always starts fresh: back to the top, then the loading animation. Back button and shared #section links keep their place
+  try{if(performance.getEntriesByType('navigation')[0].type==='reload'){
+    history.scrollRestoration='manual';history.replaceState(null,'',location.pathname+location.search);
+    const top=window.freshTop=()=>{if(scrollY)scrollTo({top:0,behavior:'instant'})},user=['wheel','touchstart','pointerdown','keydown'];
+    const free=()=>{window.freshTop=null;removeEventListener('scroll',top);user.forEach(n=>removeEventListener(n,free));history.scrollRestoration='auto'};
+    addEventListener('scroll',top);user.forEach(n=>addEventListener(n,free,{passive:true}));
+    addEventListener('DOMContentLoaded',top);addEventListener('load',()=>{top();setTimeout(free,800)})}}catch(e){}
+  if(!location.hash)document.documentElement.classList.add('intro')}</script>
 
 <meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:title" content="Sarang S | Sells It, Runs It — Business Operations"><meta property="og:description" content="I sold across the US, Canada and India for 4+ years. Now I run business operations at Olsen Spaces in Bengaluru.">
@@ -20,7 +28,7 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
 <link rel="manifest" href="/assets/site.webmanifest">
 
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -130,6 +138,6 @@ if(!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches)docume
 </section>
 
 <button type="button" class="circ top" id="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="script.js?v=18"></script>
+<script src="script.js?v=19"></script>
 </body>
 </html>

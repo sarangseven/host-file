@@ -139,7 +139,7 @@ const frame=now=>{raf=0;const dt=Math.min(now-(last||now),40);last=now;ctx.clear
     ctx.globalAlpha=p.o*f;put(inkA,p.x,p.y,p.r)}
   ctx.globalAlpha=1;go()};
 const go=()=>{if(!raf&&seen&&!document.hidden&&!still.matches)raf=requestAnimationFrame(frame)};
-const start=()=>{size();inks();air();if(still.matches||performance.now()>3000||scrollY>200)done();if(playing){hold();build()}go()};
+const start=()=>{window.freshTop&&freshTop();size();inks();air();if(still.matches||performance.now()>3000||scrollY>200)done();if(playing){hold();build()}go()};
 const cs=getComputedStyle(w1);Promise.race([document.fonts?document.fonts.load(`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`):0,new Promise(r=>setTimeout(r,1200))]).catch(()=>{}).then(start);
 new IntersectionObserver(e=>{seen=e[0].isIntersecting;last=0;go()}).observe(hero);
 document.addEventListener('visibilitychange',()=>{last=0;go()});
