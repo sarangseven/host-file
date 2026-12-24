@@ -13,6 +13,7 @@ A fast, static, single-page portfolio for a sales professional moving into Produ
 - **Particle loading screen** — fine dust writes "Sells it." then "Runs it.", then disperses as the headline lifts into place. Any tap, key or scroll skips ahead. No library; skipped for reduced motion and paused off-screen. Timings sit in the `T` object in `script.js`.
 - **Proof cards** — current role and experience.
 - **Skills strip** — scrolls on its own. Edit the `skills` list in `script.js`.
+- **Story** — four short lessons, from first consultancy to building operations tools.
 - **Signature crowd footer** — a walking crowd of 34 original caricature cut-outs crosses in two rows while the owner's photo stands perfectly still, in full colour. A faded burgundy "SARANG" watermark sits behind, and the animation pauses when off-screen.
 
 ## Tech stack
@@ -33,6 +34,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no runtime dependen
 ├── index.html          # Page markup and metadata
 ├── style.css           # Styles, themes and animations
 ├── script.js           # Behaviour, links and crowd configuration
+├── sitemap.xml         # For search engines
 ├── favicon.ico
 └── assets/
     ├── fonts/          # Inter and Space Mono (WOFF2)

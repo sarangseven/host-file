@@ -15,8 +15,6 @@ tick();let ck=setInterval(tick,5000);document.addEventListener('visibilitychange
 // Skills strip: scrolls on its own. Edit the list here.
 const skills=['Procurement','Vendor management','Project coordination','Cost control','Client onboarding','Sales operations','Salesforce CRM','Consultative selling'];
 $('#belt').innerHTML=Array(4).fill(skills.map(s=>`<span>${s}</span>`).join('')).join('');
-// Playground accordions
-$$('.more').forEach(b=>b.onclick=()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o});
 const topBtn=$('#top'),toggleTop=()=>topBtn.classList.toggle('show',scrollY>400);addEventListener('scroll',toggleTop,{passive:true});toggleTop();
 topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
 
@@ -25,11 +23,11 @@ const root=document.documentElement,meta=$('meta[name=theme-color]');
 const sync=()=>meta.content=root.dataset.theme==='dark'?'#000000':'#ffffff';sync();
 new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
 const nav=$('.nav'),onScroll=()=>nav.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onScroll,{passive:true});onScroll();
-$$('.eyebrow,section:not(.hero) h2,.job,.caps>div,.card,.edu>div,.about>*,.ct>*,.foot').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min([...el.parentNode.children].indexOf(el),4))});
+$$('.eyebrow,section:not(.hero) h2,.job,.caps>div,.story>li,.edu>div,.about>*,.ct>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min([...el.parentNode.children].indexOf(el),4))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
 $$('.rv').forEach(el=>io.observe(el));
 const links=$$('.links a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['experience','capabilities','playground','about'].forEach(id=>spy.observe($('#'+id)));
+['experience','capabilities','story','about'].forEach(id=>spy.observe($('#'+id)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;plus.setAttribute('aria-expanded',false)}});
 
 // ===== crowd footer: an illustrated crowd keeps crossing in two rows while the main character stands perfectly still =====
