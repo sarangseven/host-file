@@ -14,7 +14,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
     const free=()=>{window.freshTop=null;removeEventListener('scroll',top);user.forEach(n=>removeEventListener(n,free));history.scrollRestoration='auto'};
     addEventListener('scroll',top);user.forEach(n=>addEventListener(n,free,{passive:true}));
     addEventListener('DOMContentLoaded',top);addEventListener('load',()=>{top();setTimeout(free,800)})}}catch(e){}
-  if(!location.hash)document.documentElement.classList.add('intro')}</script>
+  if(!location.hash)document.documentElement.classList.add('intro','tell')}</script>
 
 <meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website"><meta property="og:title" content="Sarang S | Sells It, Runs It — Business Operations"><meta property="og:description" content="I sold across the US, Canada and India for 4+ years. Now I run business operations at Olsen Spaces in Bengaluru.">
@@ -28,7 +28,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 <link rel="manifest" href="/assets/site.webmanifest">
 
 <link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -59,7 +59,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   <div class="wrap">
     <h1><span class="w1">Sells it.</span> <span class="w2">Runs it.</span></h1>
     <div class="intro-row">
-      <p class="who">Hey, I'm Sarang. After 4+ years in sales and operations, I now handle Business Operations at Olsen&nbsp;Spaces.</p>
+      <p class="who"><b>For I am Sarang.</b> <span><i>They gave me chaos.</i> <i>I gave it a process.</i></span></p>
       <div class="btns"><a class="btn dark" data-link="booking" target="_blank" rel="noopener noreferrer">Book a time</a><a class="btn" href="#experience">See my experience</a></div>
     </div>
     <div class="proof">
@@ -138,6 +138,6 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 </section>
 
 <button type="button" class="circ top" id="top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-<script src="script.js?v=19"></script>
+<script src="script.js?v=20"></script>
 </body>
 </html>
