@@ -26,8 +26,29 @@ const nav=$('.nav'),onScroll=()=>nav.classList.toggle('scrolled',scrollY>8);addE
 $$('.eyebrow,section:not(.hero) h2,.job,.caps>div,.story>li,.edu>div,.about>*,.ct>*').forEach(el=>{el.classList.add('rv');el.style.setProperty('--i',Math.min([...el.parentNode.children].indexOf(el),4))});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
 $$('.rv').forEach(el=>io.observe(el));
-const links=$$('.links a'),spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
-['experience','capabilities','story','about'].forEach(id=>spy.observe($('#'+id)));
+// one glass highlight slides between the section links; while a click is travelling it goes straight to the chosen link
+const links=$$('.links a'),bar=$('.links'),thumb=document.createElement('i');thumb.className='thumb';bar.prepend(thumb);
+let cur='home',trip=0,placed=false;
+const place=snap=>{const a=links.find(l=>l.classList.contains('on'));thumb.classList.toggle('show',!!a);if(!a)return;
+  if(snap||!placed)thumb.style.transition='none';
+  thumb.style.width=a.offsetWidth+'px';thumb.style.height=a.offsetHeight+'px';thumb.style.transform=`translate(${a.offsetLeft}px,${a.offsetTop}px)`;
+  if(snap||!placed){thumb.offsetWidth;thumb.style.transition=''}placed=true};
+const mark=id=>{links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));place()};
+new ResizeObserver(()=>place(true)).observe(bar);
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){cur=e.target.id;if(!trip)mark(cur)}}),{rootMargin:'-45% 0px -50% 0px'});
+// page travel: a soft start and a long, gentle landing. Any scroll, tap or key takes over at once
+const glide=x=>x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2;
+const travel=id=>{const sec=$('#'+id),from=scrollY,pad=parseFloat(getComputedStyle(root).scrollPaddingTop)||0;
+  const goal=()=>Math.max(0,Math.min(sec.getBoundingClientRect().top+scrollY-pad,root.scrollHeight-innerHeight));
+  const ms=Math.min(1250,650+Math.abs(goal()-from)*.12);let t0=0;cancelAnimationFrame(trip);mark(id);
+  const step=now=>{t0=t0||now;const k=Math.min(1,(now-t0)/ms);scrollTo({top:from+(goal()-from)*glide(k),behavior:'instant'});
+    if(k<1)trip=requestAnimationFrame(step);else{trip=0;sec.tabIndex=-1;sec.focus({preventScroll:true})}};
+  trip=requestAnimationFrame(step)};
+const halt=e=>{if(!trip||(e.type!=='wheel'&&bar.contains(e.target)))return;cancelAnimationFrame(trip);trip=0;mark(cur)};
+['wheel','touchstart','pointerdown','keydown'].forEach(n=>addEventListener(n,halt,{passive:true}));
+$$('.links a,.hero a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  e.preventDefault();const h=a.getAttribute('href');try{if(location.hash!==h)history.pushState(null,'',h)}catch(_){}travel(h.slice(1))}));
+['home','experience','capabilities','story','education','about','contact'].forEach(id=>spy.observe($('#'+id)));
 addEventListener('keydown',e=>{if(e.key==='Escape'){menu.hidden=true;plus.setAttribute('aria-expanded',false)}});
 
 // ===== crowd footer: an illustrated crowd keeps crossing in two rows while the main character stands perfectly still =====

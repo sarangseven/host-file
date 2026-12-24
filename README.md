@@ -11,6 +11,7 @@ A fast, static, single-page portfolio for a sales professional moving into Produ
 - **Scroll reveals and section spy** — built on `IntersectionObserver`, with `prefers-reduced-motion` respected throughout.
 - **Live Bengaluru time** in the Contact section.
 - **Particle loading screen** — fine dust writes "Sells it." then "Runs it.", then disperses as the headline lifts into place. Any tap, key or scroll skips ahead. No library; skipped for reduced motion and paused off-screen. Timings sit in the `T` object in `script.js`.
+- **Glass section menu** — a liquid glass capsule on a solid bar, with one highlight that slides between links and gentle page travel that any scroll or tap interrupts.
 - **Proof cards** — current role and experience.
 - **Skills strip** — scrolls on its own. Edit the `skills` list in `script.js`.
 - **Story** — four short lessons, from first consultancy to building operations tools.
