@@ -162,3 +162,11 @@ section[tabindex="-1"]:focus{outline:none}
 @keyframes tell{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
 @media(max-width:700px){.who span{font-size:18px;margin-top:8px}}
 .who i{font-style:normal;display:inline-block}
+
+/* ===== light flow (flow.js): green in dark mode, burgundy in light mode ===== */
+.flow{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:-1;pointer-events:none;opacity:1;transition:opacity 1.4s var(--e)}
+.intro:not(.up) .flow{opacity:0}
+.flow~main .alt{background:rgba(20,20,45,.042)}[data-theme=dark] .flow~main .alt{background:rgba(255,255,255,.055)}
+.flow~main .btn:not(.dark){background:var(--bg)}
+:root:not([data-theme=dark]) .flow~main{--mu:#606065}
+@media(min-width:1001px){main footer{margin-top:190px}}
