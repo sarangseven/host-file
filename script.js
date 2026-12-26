@@ -82,7 +82,7 @@ function walker(layer,parent){
  const st=rnd(.72,.92),speed=rnd(70,130)*(layer?1.15:.85),dur=(W+400)/speed;
  const o=el('g',{class:'pass '+(dir>0?'r':'l'),style:`--dur:${dur.toFixed(2)}s;--dl:-${(Math.random()*dur).toFixed(2)}s;--st:${st.toFixed(2)}s;--po:${rnd(0,2*st).toFixed(2)}s`},parent);
  const g=el('g',{transform:`translate(0 ${base}) scale(${dir} 1)`},o);const bob=el('g',{class:'bob'},g);const fig=el('g',{class:'fig'},bob);
- el('image',{href:`assets/crowd/c${String(n).padStart(2,'0')}.webp?v=2`,x:-w/2,y:-h,width:w,height:h,preserveAspectRatio:'xMidYMax meet',decoding:'async'},fig)}
+ el('image',{href:`assets/crowd/c${String(n).padStart(2,'0')}.webp?v=3`,x:-w/2,y:-h,width:w,height:h,preserveAspectRatio:'xMidYMax meet',decoding:'async'},fig)}
 // density: many people; random phases and speeds make it thicker in some places and thinner in others
 const total=Math.max(10,Math.round(W/50));
 for(let i=0;i<Math.ceil(total/2);i++)walker(0,back);
